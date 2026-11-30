@@ -10,7 +10,30 @@
     <origin xyz="0.132 0 0.0102" rpy="0 0.0872 0"/>
   </xacro:sensor_d435i>
 
-  <gazebo reference="d435i_camera_link">
+  <gazebo reference = "d435i_camera_link">
+    <sensor name="d435i_rgb" type="camera">
+          <pose> 0 0 0 0 0 0 </pose>
+          <visualize>true</visualize>
+          <update_rate>10</update_rate>
+          <camera>
+              <camera_info_topic>/camera/d435i/camera_info</camera_info_topic>
+              <horizontal_fov>1.5</horizontal_fov>
+              <image>
+                  <format>R8G8B8</format>
+                  <width>848</width>
+                  <height>480</height>
+              </image>
+              <clip>
+                  <near>0.1</near>
+                  <far>10.0</far>
+              </clip>
+          </camera>
+          <topic>/camera/d435i/image_raw</topic>
+          <gz_frame_id>d435i_camera_optical_frame</gz_frame_id>
+      </sensor>
+  </gazebo>
+
+  <gazebo reference="d435i_camera_link">  
     <sensor name="d435i_depth" type="depth_camera">
       <gz_frame_id>d435i_camera_depth_optical_frame</gz_frame_id>
       <always_on>true</always_on>
